@@ -1,0 +1,89 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="29.3.6">
+  <diagram name="Batch CSV Import Flow" id="2_KGQJpCKHmfccbIBle6">
+    <mxGraphModel dx="113072" dy="73065" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-24" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="XbfkGaEGxxXatthu4b5_-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-31" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="XbfkGaEGxxXatthu4b5_-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Start Application&#xa;mvn spring-boot:run" vertex="1">
+          <mxGeometry height="60" width="220" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-25" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="XbfkGaEGxxXatthu4b5_-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Spring Boot&#xa;Initializes Context" vertex="1">
+          <mxGeometry height="60" width="220" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="H2 In-Memory&#xa;Database Created" vertex="1">
+          <mxGeometry height="60" width="220" x="600" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Initialize Schema&#xa;(schema.sql / schema-h2.sql)" vertex="1">
+          <mxGeometry height="60" width="260" x="560" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Create PERSON Table" vertex="1">
+          <mxGeometry height="50" width="200" x="430" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Create Spring Batch&#xa;Metadata Tables" vertex="1">
+          <mxGeometry height="50" width="240" x="580" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" value="POST /batch/run" vertex="1">
+          <mxGeometry height="50" width="200" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-33" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="XbfkGaEGxxXatthu4b5_-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="JobLauncher&#xa;Starts importUserJob" vertex="1">
+          <mxGeometry height="60" width="260" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="FlatFileItemReader&#xa;Reads input.csv" vertex="1">
+          <mxGeometry height="60" width="260" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="JdbcBatchItemWriter&#xa;Writes to PERSON table" vertex="1">
+          <mxGeometry height="60" width="280" x="40" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" value="GET /people&#xa;Return Imported Data" vertex="1">
+          <mxGeometry height="60" width="260" x="40" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;" value="H2 Console&#xa;SELECT * FROM PERSON" vertex="1">
+          <mxGeometry height="60" width="260" x="360" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-13" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-1" target="XbfkGaEGxxXatthu4b5_-2" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-14" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-2" target="XbfkGaEGxxXatthu4b5_-3" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-15" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-3" target="XbfkGaEGxxXatthu4b5_-4" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-16" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-4" target="XbfkGaEGxxXatthu4b5_-5" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-17" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-4" target="XbfkGaEGxxXatthu4b5_-6" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-18" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-7" target="XbfkGaEGxxXatthu4b5_-8" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-19" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-8" target="XbfkGaEGxxXatthu4b5_-9" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-20" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-9" target="XbfkGaEGxxXatthu4b5_-10" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-21" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-10" target="XbfkGaEGxxXatthu4b5_-11" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-22" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-10" target="XbfkGaEGxxXatthu4b5_-12" />
+        <mxCell id="XbfkGaEGxxXatthu4b5_-27" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.538;entryY=-0.033;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-32" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=-0.033;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-34" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.432;entryY=-0.033;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-35" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.538;entryY=-0.033;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-36" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.592;entryY=-0.017;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-37" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.458;entryY=0.06;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XbfkGaEGxxXatthu4b5_-38" edge="1" parent="1" source="XbfkGaEGxxXatthu4b5_-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.605;entryY=0.08;entryDx=0;entryDy=0;entryPerimeter=0;" target="XbfkGaEGxxXatthu4b5_-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
